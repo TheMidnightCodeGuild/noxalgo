@@ -1,6 +1,4 @@
 import nodemailer from "nodemailer";
-import connectToDatabase from "@/lib/mongoose";
-import Career from "@/models/Career";
 import formidable from "formidable";
 import { promises as fs } from "fs";
 import path from "path";
@@ -17,8 +15,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    await connectToDatabase();
-
     // Ensure uploads directory exists
     const uploadDir = path.join(process.cwd(), "public", "uploads");
     try {
@@ -32,17 +28,22 @@ export default async function handler(req, res) {
       keepExtensions: true,
       maxFileSize: 10 * 1024 * 1024, // 10MB limit
       filter: function({name, originalFilename, mimetype}) {
-        // Only allow pdf, doc, docx files
         return mimetype && ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'].includes(mimetype);
       }
     });
 
-    const [fields, files] = await new Promise((resolve, reject) => {
-      form.parse(req, (err, fields, files) => {
-        if (err) reject(err);
-        resolve([fields, files]);
-      });
-    });
+    // Add timeout to form parsing
+    const [fields, files] = await Promise.race([
+      new Promise((resolve, reject) => {
+        form.parse(req, (err, fields, files) => {
+          if (err) reject(err);
+          resolve([fields, files]);
+        });
+      }),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error('Form parsing timeout')), 15000)
+      )
+    ]);
 
     // Validate required fields
     const requiredFields = ['name', 'email', 'position', 'coverLetter'];
@@ -65,16 +66,6 @@ export default async function handler(req, res) {
     const resumeFile = Array.isArray(files.resume) ? files.resume[0] : files.resume;
     const resumePath = resumeFile.filepath;
 
-    // Save to database
-    const newCareer = new Career({
-      name,
-      email, 
-      position,
-      coverLetter,
-      resume: path.basename(resumePath) // Only store filename
-    });
-    await newCareer.save();
-
     // Set up email notification
     const transporter = nodemailer.createTransport({
       host: "smtp.gmail.com",
@@ -84,11 +75,14 @@ export default async function handler(req, res) {
         user: process.env.EMAIL_USERNAME,
         pass: process.env.EMAIL_PASSWORD,
       },
+      connectionTimeout: 5000,
+      greetingTimeout: 5000,
+      socketTimeout: 5000,
     });
 
     const mailOptions = {
       from: process.env.EMAIL_USERNAME,
-      to: "business@noxalgo.com", 
+      to: "business@noxalgo.com",
       subject: `New Career Application from ${name}!`,
       text: `You have received a new career application.\n\nName: ${name}\nEmail: ${email}\nPosition: ${position}\nCover Letter: ${coverLetter}`,
       attachments: [{
@@ -99,14 +93,19 @@ export default async function handler(req, res) {
 
     await transporter.sendMail(mailOptions);
 
-    res.status(201).json({ message: 'Application submitted successfully!' });
+    // Clean up uploaded file after sending email
+    try {
+      await fs.unlink(resumePath);
+    } catch (unlinkError) {
+      console.error("Error deleting file:", unlinkError);
+    }
+
+    res.status(200).json({ message: 'Application submitted successfully!' });
 
   } catch (error) {
     console.error("Error:", error);
     console.error("Stack Trace:", error.stack);
-    // Log additional details
-    console.error("Request Body:", req.body);
-    console.error("Request Headers:", req.headers);
+
     // Clean up any uploaded files in case of error
     if (error.filepath) {
       try {
@@ -115,6 +114,15 @@ export default async function handler(req, res) {
         console.error("Error deleting file:", unlinkError);
       }
     }
-    res.status(500).json({ error: "Server error", details: error.message });
+
+    // Send appropriate error response
+    if (error.message.includes('timeout')) {
+      return res.status(504).json({ error: "Request timed out. Please try again." });
+    }
+    
+    return res.status(500).json({ 
+      error: "Server error occurred",
+      details: error.message 
+    });
   }
 }
