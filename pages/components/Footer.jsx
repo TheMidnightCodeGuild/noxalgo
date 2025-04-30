@@ -22,7 +22,7 @@ const Footer = () => {
           </div>
           <div className="text-center sm:text-left mt-2">
             <p className="text-xs sm:text-sm">
-              © copyright Noxalgo 2023 - 2024. All rights reserved.
+              © copyright Noxalgo {new Date().getFullYear()}. All rights reserved.
             </p>
             <p className="mt-2 sm:mt-4 text-xs sm:text-sm">
               Transforming Ideas into Digital Reality
@@ -36,20 +36,12 @@ const Footer = () => {
               Services
             </p>
             <ul className="space-y-2 sm:space-y-4 text-neutral-300">
-              <li>
-                <a
-                  className="hover:text-neutral-100 transition-colors text-xs sm:text-sm"
-                  href="/web-development">
-                  Web Development
-                </a>
-              </li>
-              <li>
-                <a
-                  className="hover:text-neutral-100 transition-colors text-xs sm:text-sm"
-                  href="/mobile-apps">
-                  Mobile Apps
-                </a>
-              </li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Web">Web Development</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Ecommerce">Ecommerce Development</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Ai">AI & Automation</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Ui">UI/UX Design</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Nocode">No Code Development & Integration</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Web3">Web 3.0 & Blockchain Development</Link></li>
             </ul>
           </div>
 
@@ -58,19 +50,9 @@ const Footer = () => {
               Connect
             </p>
             <ul className="space-y-2 sm:space-y-4 text-neutral-300">
-              {["Discord", "Twitter", "LinkedIn", "Instagram"].map(
-                (platform) => (
-                  <li key={platform}>
-                    <a
-                      className="hover:text-neutral-100 transition-colors text-xs sm:text-sm"
-                      href={`https://${platform.toLowerCase()}.com`}
-                      target="_blank"
-                      rel="noopener noreferrer">
-                      {platform}
-                    </a>
-                  </li>
-                )
-              )}
+              
+              <li><a className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="https://www.linkedin.com/company/noxalgollp?original_referer=https%3A%2F%2Fwww.google.com%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            
             </ul>
           </div>
 
@@ -79,15 +61,7 @@ const Footer = () => {
               Legal
             </p>
             <ul className="space-y-2 sm:space-y-4 text-neutral-300">
-              {[["Privacy Policy", "/Privacy"]].map(([text, href]) => (
-                <li key={href}>
-                  <a
-                    className="hover:text-neutral-100 transition-colors text-xs sm:text-sm"
-                    href={href}>
-                    {text}
-                  </a>
-                </li>
-              ))}
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Privacy">Privacy Policy</Link></li>
             </ul>
           </div>
 
@@ -96,19 +70,10 @@ const Footer = () => {
               Company
             </p>
             <ul className="space-y-2 sm:space-y-4 text-neutral-300">
-              {[
-                ["About Us", "/about"],
-                ["Contact", "/contact"],
-                ["Careers", "/careers"],
-              ].map(([text, href]) => (
-                <li key={href}>
-                  <a
-                    className="hover:text-neutral-100 transition-colors text-xs sm:text-sm"
-                    href={href}>
-                    {text}
-                  </a>
-                </li>
-              ))}
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/About">About Us</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Contact">Contact</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Careers">Careers</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Insights">Insights</Link></li>
             </ul>
           </div>
         </div>

@@ -114,13 +114,13 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed w-full md:w-[75%] left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out bg-[#101314]/80 backdrop-blur-sm md:rounded-full shadow-lg mt-0 md:mt-3 border border-[#36454F] ${
+      className={`fixed w-full md:w-[75%] left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out bg-[#101314]/80 backdrop-blur-sm md:rounded-full shadow-lg mt-0 md:mt-8 border border-[#36454F] ${
         visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
       }`}>
       <div className="max-w-7xl mx-auto ">
-        <div className="flex justify-between items-center h-14 ">
+        <div className="flex justify-between items-center h-16 ">
           {/* Logo section */}
-          <div className="flex items-center pl-20 ">
+          <div className="flex items-center pl-5 sm:pl-10 ">
             <Link href="/">
               <Image
                 src="/assets/logo/logo.png"
