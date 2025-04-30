@@ -51,7 +51,7 @@ const Footer = () => {
             </p>
             <ul className="space-y-2 sm:space-y-4 text-neutral-300">
               
-              <li><a className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="https://www.linkedin.com/company/noxalgollp?original_referer=https%3A%2F%2Fwww.google.com%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="https://www.linkedin.com/company/noxalgollp/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             
             </ul>
           </div>
