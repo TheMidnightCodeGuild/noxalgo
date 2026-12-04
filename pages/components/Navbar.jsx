@@ -198,36 +198,6 @@ const Navbar = () => {
                               </p>
                             </div>
                           </Link>
-                          <Link href="/services/Ui" className="group">
-                            <div className="p-4 rounded-lg hover:bg-[#36454F]/30 transition-all duration-300">
-                              <h4 className="text-gray-100 font-medium mb-2">
-                                UI/UX Design
-                              </h4>
-                              <p className="text-sm text-gray-400">
-                                User-centric design solutions
-                              </p>
-                            </div>
-                          </Link>
-                          <Link href="/services/Nocode" className="group">
-                            <div className="p-4 rounded-lg hover:bg-[#36454F]/30 transition-all duration-300">
-                              <h4 className="text-gray-100 font-medium mb-2">
-                                No Code Development & Integration
-                              </h4>
-                              <p className="text-sm text-gray-400">
-                                No-code solutions for rapid development
-                              </p>
-                            </div>
-                          </Link>
-                          <Link href="/services/Web3" className="group">
-                            <div className="p-4 rounded-lg hover:bg-[#36454F]/30 transition-all duration-300">
-                              <h4 className="text-gray-100 font-medium mb-2">
-                                Web 3.0 & Blockchain Development
-                              </h4>
-                              <p className="text-sm text-gray-400">
-                                Web 3.0 and blockchain solutions
-                              </p>
-                            </div>
-                          </Link>
                         </div>
                       </div>
                     </div>
@@ -340,21 +310,6 @@ const Navbar = () => {
                   href="/services/Ai"
                   className="block py-2 text-gray-100 hover:text-red-200">
                   AI & Automation
-                </Link>
-                <Link
-                  href="/services/Ui"
-                  className="block py-2 text-gray-100 hover:text-red-200">
-                  UI/UX Design
-                </Link>
-                <Link
-                  href="/services/Nocode"
-                  className="block py-2 text-gray-100 hover:text-red-200">
-                  No Code Development
-                </Link>
-                <Link
-                  href="/services/Web3"
-                  className="block py-2 text-gray-100 hover:text-red-200">
-                  Web 3.0 & Blockchain
                 </Link>
               </div>
             </div>

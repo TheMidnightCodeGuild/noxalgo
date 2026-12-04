@@ -1,150 +1,141 @@
 import React from "react";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import Image from "next/image";
+import LegalPage, { Section, List, ContactBlock, COMPANY } from "@/components/LegalPage";
 
 const Privacy = () => {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <Navbar />
+    <LegalPage
+      title="Privacy Policy"
+      subtitle="We value your privacy and are committed to protecting your data"
+      intro={`This Privacy Policy explains how ${COMPANY.legalName} ("NOXALGO", "we", "us") collects, uses, shares and protects personal data when you visit ${COMPANY.website}, contact us, apply for a job, or buy our services. It applies to NOXALGO and to brands operated by NOXALGO LLP, except where a brand publishes its own privacy policy. We process personal data in line with the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.`}>
+      <Section title="1. Information We Collect">
+        <p className="font-medium text-white">Information you give us</p>
+        <List
+          items={[
+            "Enquiries: your name, email address, phone number, company name and the details of your project when you use our contact form or write to us.",
+            "Job applications: your name, email address, the position you apply for, your cover letter and your resume/CV.",
+            "Clients: billing name, billing address, GSTIN (if applicable) and the communication and project material we exchange while delivering services.",
+          ]}
+        />
+        <p className="font-medium text-white">Information collected automatically</p>
+        <List
+          items={[
+            "Technical data such as IP address, browser type, device and operating system.",
+            "Usage data such as pages visited and time spent, collected through cookies and Google Analytics.",
+          ]}
+        />
+        <p className="font-medium text-white">Payment information</p>
+        <p>
+          Payments are processed by our payment partner, Razorpay, over a
+          secure connection. We never see or store your full card number, CVV,
+          UPI PIN or net-banking credentials. We only receive the payment
+          status, amount, transaction reference and the contact details you
+          enter at checkout.
+        </p>
+      </Section>
 
-      {/* Hero Banner */}
-      <div className="relative h-[50vh] bg-black">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/aboutbanner1.jpg"
-            alt="Banner background"
-            fill
-            className="object-cover opacity-50"
-            priority
-          />
-        </div>
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-5xl px-4">
-            <div className="text-left mx-20">
-              <h1 className="text-4xl md:text-5xl font-semibold text-white leading-tight text-left">
-                Privacy Policy
-              </h1>
-              <p className="text-gray-400 mt-4 text-lg">
-                We value your privacy and are committed to protecting your data
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Section title="2. How We Use Your Information">
+        <List
+          items={[
+            "To respond to your enquiries and prepare proposals and quotations.",
+            "To deliver, invoice and support the services you purchase.",
+            "To process payments, issue receipts and handle refunds.",
+            "To evaluate job applications and contact candidates.",
+            "To improve our website and understand how it is used.",
+            "To send you updates about our services, only where you have agreed to receive them. You can opt out at any time.",
+            "To meet legal, tax, accounting and regulatory obligations and to prevent fraud.",
+          ]}
+        />
+      </Section>
 
-      {/* Privacy Policy Content */}
-      <div className="max-w-4xl mx-auto px-4 py-16">
-        <div className="prose prose-invert prose-lg">
-          <div className="mb-12 text-center">
-            <p className="text-gray-400">Last Updated: November 17, 2024</p>
-            <p className="mt-4 text-lg text-gray-300">
-              Welcome to NOXALGO LLP&apos;s Privacy Policy. This policy outlines how
-              we collect, use, disclose, and safeguard your information.
-            </p>
-          </div>
+      <Section title="3. Sharing Your Information">
+        <p>
+          We do not sell or rent your personal data. We share it only with
+          service providers who help us run our business, and only as much as
+          they need:
+        </p>
+        <List
+          items={[
+            "Payment processing: Razorpay.",
+            "Website hosting and infrastructure: Vercel.",
+            "Database hosting: MongoDB Atlas.",
+            "Email delivery and analytics providers, including Google Analytics.",
+            "Government authorities, courts or regulators where required by law.",
+          ]}
+        />
+        <p>
+          These providers are required to keep your data secure and use it
+          only to provide their services to us. Some of them may store data on
+          servers outside India.
+        </p>
+      </Section>
 
-          {/* Information Collection Section */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-semibold mb-6 text-white">
-              Information We Collect
-            </h2>
+      <Section title="4. Cookies">
+        <p>
+          We use cookies that are necessary for the website to work and
+          analytics cookies that help us understand visits. You can block or
+          delete cookies in your browser settings; parts of the website may not
+          work as intended if you do.
+        </p>
+      </Section>
 
-            <div className="space-y-8">
-              <div className="bg-zinc-900 p-6 rounded-lg">
-                <h3 className="text-xl font-medium mb-4 text-white">
-                  Personal Information
-                </h3>
-                <ul className="list-disc pl-6 text-gray-300 space-y-2">
-                  <li>
-                    Name, Email Address, Phone Number, and Contact Information
-                  </li>
-                  <li>Company Details (for business entities)</li>
-                </ul>
-              </div>
+      <Section title="5. Data Retention">
+        <List
+          items={[
+            "Enquiries: up to 2 years after our last communication, unless they become a client engagement.",
+            "Client and payment records: as long as required by tax and accounting laws (generally 8 years).",
+            "Job applications: up to 12 months, so we can consider you for other openings, unless you ask us to delete them sooner.",
+          ]}
+        />
+      </Section>
 
-              <div className="bg-zinc-900 p-6 rounded-lg">
-                <h3 className="text-xl font-medium mb-4 text-white">
-                  Technical Information
-                </h3>
-                <ul className="list-disc pl-6 text-gray-300 space-y-2">
-                  <li>IP Address, Browser Type, and Operating System</li>
-                  <li>Cookies and Tracking Technologies</li>
-                  <li>Usage Data and Navigation Patterns</li>
-                </ul>
-              </div>
+      <Section title="6. Security">
+        <p>
+          We use reasonable technical and organisational safeguards, including
+          encrypted (HTTPS) connections and restricted access, to protect your
+          data. No method of transmission or storage is completely secure, but
+          we work to protect your information and will notify you and the
+          authorities of a personal data breach where the law requires it.
+        </p>
+      </Section>
 
-              <div className="bg-zinc-900 p-6 rounded-lg">
-                <h3 className="text-xl font-medium mb-4 text-white">
-                  Financial Information
-                </h3>
-                <p className="text-gray-300">
-                  Payment information is processed securely through third-party
-                  payment gateways and is not stored on our servers.
-                </p>
-              </div>
-            </div>
-          </section>
+      <Section title="7. Your Rights">
+        <p>Subject to applicable law, you may:</p>
+        <List
+          items={[
+            "Ask for a summary of the personal data we hold about you.",
+            "Ask us to correct, complete or update your data.",
+            "Ask us to erase your data where we no longer need it.",
+            "Withdraw consent you have given, for example to marketing emails.",
+            "Nominate another person to exercise these rights on your behalf.",
+            "Raise a grievance with us, and if unresolved, with the Data Protection Board of India.",
+          ]}
+        />
+        <p>
+          To exercise any of these rights, email us at{" "}
+          <a href={`mailto:${COMPANY.email}`} className="text-blue-400 hover:text-blue-300">
+            {COMPANY.email}
+          </a>
+          . We will respond within 30 days.
+        </p>
+      </Section>
 
-          {/* Data Usage Section */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-semibold mb-6 text-white">
-              How We Use Your Information
-            </h2>
+      <Section title="8. Children">
+        <p>
+          Our services are meant for businesses and adults. We do not knowingly
+          collect personal data from anyone under 18 without verifiable
+          parental consent.
+        </p>
+      </Section>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-zinc-900 p-6 rounded-lg">
-                <h3 className="text-xl font-medium mb-4 text-white">
-                  Service & Support
-                </h3>
-                <ul className="list-disc pl-6 text-gray-300 space-y-2">
-                  <li>Provide and maintain services</li>
-                  <li>Respond to inquiries</li>
-                  <li>Personalize experience</li>
-                </ul>
-              </div>
+      <Section title="9. Changes to This Policy">
+        <p>
+          We may update this policy from time to time. The latest version will
+          always be on this page with its “Last updated” date.
+        </p>
+      </Section>
 
-              <div className="bg-zinc-900 p-6 rounded-lg">
-                <h3 className="text-xl font-medium mb-4 text-white">
-                  Business & Marketing
-                </h3>
-                <ul className="list-disc pl-6 text-gray-300 space-y-2">
-                  <li>Send newsletters and updates</li>
-                  <li>Inform about new services</li>
-                  <li>Promotional communications</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* Additional sections following similar pattern... */}
-
-          {/* Contact Section */}
-          <section className="mt-16 bg-zinc-900 p-8 rounded-lg">
-            <h2 className="text-2xl font-semibold mb-4 text-white">
-              Contact Us
-            </h2>
-            <p className="text-gray-300 mb-4">
-              If you have any questions about this Privacy Policy, please
-              contact us:
-            </p>
-            <div className="text-gray-300">
-              <p className="font-semibold">NOXALGO LLP</p>
-              <p>
-                Email:{" "}
-                <a
-                  href="mailto:privacy@noxalgo.com"
-                  className="text-blue-400 hover:text-blue-300">
-                  privacy@noxalgo.com
-                </a>
-              </p>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <Footer />
-    </div>
+      <ContactBlock intro="For questions, requests or grievances about this Privacy Policy, contact our Grievance Officer:" />
+    </LegalPage>
   );
 };
 

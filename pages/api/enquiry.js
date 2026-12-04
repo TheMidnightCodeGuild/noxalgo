@@ -26,7 +26,7 @@ export default async function handler(req, res) {
 
     const mailOptions = {
       from: process.env.EMAIL_USERNAME, // Use your verified sender email
-      to: "business@noxalgo.com", // Recipient's email
+      to: "business@noxalgo.in", // Recipient's email
       subject: `New Enquiry from ${data.name}!`, // Email subject
       text: `You have received a new enquiry.\n\nName: ${data.name}\nEmail: ${data.email}\nSubject: ${data.subject}\nMessage: ${data.message}`,
     };

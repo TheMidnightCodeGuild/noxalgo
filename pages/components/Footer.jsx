@@ -39,9 +39,6 @@ const Footer = () => {
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Web">Web Development</Link></li>
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Ecommerce">Ecommerce Development</Link></li>
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Ai">AI & Automation</Link></li>
-              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Ui">UI/UX Design</Link></li>
-              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Nocode">No Code Development & Integration</Link></li>
-              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/services/Web3">Web 3.0 & Blockchain Development</Link></li>
             </ul>
           </div>
 
@@ -62,6 +59,9 @@ const Footer = () => {
             </p>
             <ul className="space-y-2 sm:space-y-4 text-neutral-300">
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Privacy">Privacy Policy</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Terms">Terms &amp; Conditions</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Refund">Refund &amp; Cancellation</Link></li>
+              <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Shipping">Shipping &amp; Delivery</Link></li>
             </ul>
           </div>
 
@@ -74,11 +74,15 @@ const Footer = () => {
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Contact">Contact</Link></li>
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Careers">Careers</Link></li>
               <li><Link className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="/Insights">Insights</Link></li>
+              <li><a className="hover:text-neutral-100 transition-colors text-xs sm:text-sm" href="https://mindalgo.noxalgo.in" target="_blank" rel="noopener noreferrer">Mindalgo</a></li>
             </ul>
           </div>
         </div>
       </div>
 
+      <p className="text-center text-neutral-500 text-xs sm:text-sm mt-10">
+        &copy; {new Date().getFullYear()} NOXALGO LLP. All rights reserved. Mindalgo is a brand of NOXALGO LLP.
+      </p>
       <p className="text-center mt-8 sm:mt-12 md:mt-16 pt-10 sm:pt-16 md:pt-20 text-4xl sm:text-6xl md:text-8xl lg:text-[12rem] xl:text-[13rem] font-semibold bg-clip-text text-transparent bg-gradient-to-b from-neutral-950 to-neutral-800">
         Noxalgo
       </p>

@@ -78,6 +78,9 @@ const Contact = () => {
               <p className="text-gray-400 mt-4 text-lg">
                 Get in touch with us. We&apos;d love to hear from you.
               </p>
+              <p className="text-gray-500 mt-2 text-sm">
+                NOXALGO is operated by NOXALGO LLP.
+              </p>
             </div>
           </div>
         </div>
@@ -111,7 +114,9 @@ const Contact = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-semibold mb-2">Our Location</h3>
-              <p className="text-gray-400">Remote</p>
+              <p className="text-gray-400">NOXALGO LLP</p>
+              <p className="text-gray-400">B-190, Abhilasha Colony, Dewas Road</p>
+              <p className="text-gray-400">Ujjain, Madhya Pradesh – 456010</p>
             </div>
 
             {/* Business Hours */}
@@ -154,7 +159,7 @@ const Contact = () => {
                 </svg>
               </div>
               <h3 className="text-xl font-semibold mb-2">Email Us</h3>
-              <p className="text-gray-400">business@noxalgo.com</p>
+              <p className="text-gray-400">business@noxalgo.in</p>
             </div>
 
             {/* Phone */}

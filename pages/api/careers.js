@@ -82,7 +82,7 @@ export default async function handler(req, res) {
 
     const mailOptions = {
       from: process.env.EMAIL_USERNAME,
-      to: "business@noxalgo.com",
+      to: "business@noxalgo.in",
       subject: `New Career Application from ${name}!`,
       text: `You have received a new career application.\n\nName: ${name}\nEmail: ${email}\nPosition: ${position}\nCover Letter: ${coverLetter}`,
       attachments: [{
